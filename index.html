@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100K CLUB by The Real Fucking Planner</title>
+    <style>
+        :root {
+            --bg-color: #00122e; /* Deep Navy Background */
+            --panel-bg: #002855; /* Light Navy Panel */
+            --text-main: #ffffff; /* White Text */
+            --text-muted: #8ba1b5; /* Light Slate/Muted */
+            --neon-green: #22c55e; /* Green */
+            --neon-red: #ef4444; /* Red */
+            --accent: #eab308; /* Yellow */
+            --border-color: #004080; /* Lighter Navy Border */
+            --off-white: #f4f6f8; /* NEW: Off-White for boxes */
+            --dark-navy: #00122e; /* NEW: Dark text for off-white bg */
+            --font-stack: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-stack);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-size: 3.5rem; /* ใหญ่ขึ้น */
+            text-align: center;
+            color: var(--accent); /* สีเหลือง */
+            font-weight: 900; /* หนาสุดพลัง */
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 31, 63, 0.05);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Form Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-family: var(--font-stack);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        input[type="number"], input[type="text"], select {
+            background-color: var(--off-white); /* เปลี่ยนกล่องกรอกเป็น Off-White */
+            border: 1px solid var(--border-color);
+            color: var(--dark-navy); /* ข้อความสีเข้ม */
+            padding: 12px;
+            font-size: 1.2rem;
+            font-family: var(--font-stack);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-weight: 500;
+        }
+
+        input[type="number"]:focus, input[type="text"]:focus, select:focus {
+            border-color: var(--accent); 
+            box-shadow: 0 0 5px rgba(234, 179, 8, 0.5);
+        }
+
+        /* Currency Toggle */
+        .currency-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .toggle-btn {
+            background-color: var(--off-white);
+            color: #475569;
+            border: 1px solid var(--border-color);
+            padding: 10px 30px;
+            font-family: var(--font-stack);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--accent);
+            color: #000000;
+            border-color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* DRIP Toggle */
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-stack);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5);
+            accent-color: var(--text-main);
+        }
+
+        /* Outputs */
+        .output-massive {
+            font-family: var(--font-stack);
+            font-size: 3.5rem;
+            color: var(--neon-green);
+            word-break: break-all;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .error-massive {
+            color: var(--neon-red);
+            font-size: 2rem;
+        }
+
+        .pmt-outputs {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pmt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-stack);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background: var(--off-white); /* เปลี่ยนกล่องเป็น Off-White */
+            color: var(--dark-navy);
+            padding: 10px 20px;
+            border-left: 5px solid var(--accent);
+            font-weight: 500;
+            border-radius: 0 4px 4px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .pmt-val {
+            color: #16a34a; /* สีเขียวเข้มขึ้นเพื่อให้อ่านง่ายบนพื้นขาว */
+            font-weight: 700;
+        }
+
+        /* Asset Table */
+        .table-responsive {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 20px;
+        }
+
+        .asset-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        .asset-table th, .asset-table td {
+            padding: 10px 5px;
+            white-space: normal;
+            vertical-align: middle;
+        }
+
+        .asset-table th {
+            font-family: var(--font-stack);
+            color: var(--text-muted);
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .asset-table input {
+            width: 100%;
+            font-size: 1rem;
+            padding: 8px;
+            min-width: 60px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            font-family: var(--font-stack);
+            background-color: var(--accent); /* เปลี่ยนปุ่มเป็นสีเหลือง */
+            color: #000000;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .btn-remove {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: var(--neon-red);
+            border: 1px solid var(--neon-red);
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            white-space: nowrap;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-remove:hover {
+            background-color: var(--neon-red);
+            color: #ffffff;
+        }
+
+        /* Warnings */
+        .warning-box {
+            background-color: rgba(220, 38, 38, 0.1);
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            padding: 15px;
+            font-family: var(--font-stack);
+            font-size: 1.2rem;
+            margin-top: 15px;
+            display: none;
+            border-radius: 4px;
+        }
+
+        .warning-box.active {
+            display: block;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 2px var(--neon-red); }
+            to { box-shadow: 0 0 10px rgba(220, 38, 38, 0.4); }
+        }
+
+        /* Summary Area */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .summary-box {
+            background: var(--off-white); /* เปลี่ยนกล่องสรุปเป็น Off-White */
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .summary-label {
+            color: #475569; /* Slate Gray สำหรับพื้นสว่าง */
+            font-family: var(--font-stack);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .summary-val {
+            color: #16a34a; /* สีเขียวเข้มขึ้น */
+            font-family: var(--font-stack);
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* --- NEW DECORATIONS & CHARTS --- */
+        .portfolio-visuals {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .donut-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
+        }
+
+        .donut-chart {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--border-color) 0% 100%);
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 31, 63, 0.1);
+        }
+
+        .donut-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            height: 110px;
+            background-color: var(--panel-bg);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: var(--font-stack);
+        }
+
+        .donut-hole span:nth-child(1) {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .donut-hole span:nth-child(2) {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .projection-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .projection-title {
+            font-family: var(--font-stack);
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .projection-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 150px;
+            gap: 4px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 2px;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .bar-bar {
+            width: 100%;
+            background-color: var(--text-muted);
+            border-radius: 3px 3px 0 0;
+            transition: height 0.5s ease, background-color 0.3s;
+            min-height: 2px;
+            position: relative; /* ให้แท่งบาร์เป็นฐานสำหรับ Tooltip */
+        }
+
+        .bar-bar:hover {
+            background-color: var(--accent);
+        }
+
+        .bar-bar:hover::after {
+            content: attr(data-val);
+            position: absolute;
+            bottom: calc(100% + 5px); /* จะปรากฏเหนือแท่งบาร์แต่ละแท่งพอดี */
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--off-white);
+            color: var(--dark-navy);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 10;
+            pointer-events: none;
+            font-family: var(--font-stack);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .asset-color-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            .output-massive { font-size: 2.5rem; }
+            .pmt-row { flex-direction: column; align-items: flex-start; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .portfolio-visuals { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>100K CLUB</h1>
+    <div class="subtitle">by The Real Fucking Planner</div>
+
+    <div class="currency-toggle">
+        <button class="toggle-btn" data-currency="USD">USD ($)</button>
+        <button class="toggle-btn active" data-currency="THB">THB (฿)</button>
+    </div>
+
+    <!-- GOAL SETTING -->
+    <div class="card">
+        <h2>Define Your Fucking Mission</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Your Fucking Target (Monthly Dividend)</label>
+                <!-- เปลี่ยน type เป็น text เพื่อรองรับลูกน้ำ -->
+                <input type="text" id="in-target" value="100,000">
+            </div>
+            
+            <div class="form-group">
+                <label>INITIAL AMOUNT (WISH YOU HAD SOME)</label>
+                <input type="text" id="in-initial" value="0">
+            </div>
+
+            <div class="form-group">
+                <label>Risk Level (How much of a pussy are you?)</label>
+                <select id="in-risk">
+                    <option value="4" selected>Coward (Yield 4%)</option>
+                    <option value="7">Normal (Yield 7%)</option>
+                    <option value="12">Brutal (Yield 12%)</option>
+                    <option value="custom">Custom (Set your own shit)</option>
+                </select>
+            </div>
+
+            <div class="form-group hidden" id="custom-yield-group">
+                <label>Custom Yield (%)</label>
+                <input type="number" id="in-custom-yield" value="8" min="0" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label>Time to Your Fucking Independence (Years / Months)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="in-years" value="10" min="0" placeholder="Years" style="width: 50%;">
+                    <input type="number" id="in-months" value="0" min="0" max="11" placeholder="Months" style="width: 50%;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>TAX (%) You can't fucking escape!</label>
+                <input type="number" id="in-tax" value="15" min="0" max="100" step="1">
+            </div>
+
+            <div class="form-group">
+                <label>PRICE GROWTH (%) To the fucking moon!</label>
+                <input type="number" id="in-price-growth" value="5" min="0" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label>DRIP Shit (Reinvest Your Worthless Dividends?)</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="drip" value="yes" checked> FUCK YES
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="drip" value="no"> HELL NO
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CALCULATIONS / HARSH REALITY -->
+    <div class="card">
+        <h2>The Harsh Fucking Reality</h2>
+        
+        <div style="font-family: var(--font-stack); color: var(--text-muted); margin-bottom: 5px; font-size: 1.1rem; font-weight: 500; text-transform: uppercase;">
+            TOTAL TARGET: <span id="out-total-target" style="color: var(--text-main);">$0.00</span> <br>
+            INITIAL MONEY: <span id="out-initial-deduct" style="color: var(--neon-red);">-$0.00</span>
+        </div>
+        <label>YOU STILL NEED THIS FUCKING AMOUNT (SHORTFALL)</label>
+        <div id="out-portfolio" class="output-massive">$0.00</div>
+
+        <div class="pmt-outputs">
+            <label style="color: var(--accent);">You need to Invest to hit this shit:</label>
+            <div class="pmt-row">
+                <span>Monthly:</span>
+                <span class="pmt-val" id="out-pmt-month">$0.00</span>
+            </div>
+            <div class="pmt-row">
+                <span>Quarterly:</span>
+                <span class="pmt-val" id="out-pmt-quarter">$0.00</span>
+            </div>
+            <div class="pmt-row">
+                <span>Yearly:</span>
+                <span class="pmt-val" id="out-pmt-year">$0.00</span>
+            </div>
+        </div>
+
+        <!-- PROJECTION CHART -->
+        <div class="projection-container">
+            <div class="projection-title">Projected Portfolio Growth (Years)</div>
+            <div class="projection-chart" id="projection-chart">
+                <!-- Bars generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSET ALLOCATION -->
+    <div class="card">
+        <h2>FORGE YOUR FUCKING PORTFOLIO</h2>
+        <div class="table-responsive">
+            <table class="asset-table" id="asset-table">
+                <thead>
+                    <tr>
+                        <th>TICKER (WHAT YOU BUYIN?)</th>
+                        <th>YIELD (CASH FLOW %)</th>
+                        <th>DIV GROWTH (PAY RAISE %)</th>
+                        <th>PRICE GROWTH (MOON %)</th>
+                        <th>WEIGHT (HOW DEEP? %)</th>
+                        <th>MERCY KILL</th>
+                    </tr>
+                </thead>
+                <tbody id="asset-body">
+                    <!-- Dynamically generated rows -->
+                </tbody>
+            </table>
+        </div>
+        <button class="btn" id="btn-add-asset">+ SHOVEL IN ANOTHER FUCKING ASSET</button>
+
+        <div class="warning-box" id="weight-warning">
+            LEARN TO FUCKING COUNT! YOUR WEIGHTS MUST EQUAL EXACTLY 100%, YOU ABSOLUTE MORON! (CURRENT: <span id="weight-total">0</span>%)
+        </div>
+    </div>
+
+    <!-- PORTFOLIO SUMMARY -->
+    <div class="card">
+        <h2>YOUR FINAL FUCKING RESULTS</h2>
+        <div class="portfolio-visuals">
+            <div class="donut-container">
+                <div class="donut-chart" id="asset-donut"></div>
+                <div class="donut-hole">
+                    <span>YOUR YIELD</span>
+                    <span id="donut-center-yield">0.00%</span>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <div class="summary-label">REAL FUCKING YIELD</div>
+                    <div class="summary-val" id="sum-yield">0.00%</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label">ACTUAL DIV GROWTH</div>
+                    <div class="summary-val" id="sum-div-growth">0.00%</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label">ACTUAL PRICE GROWTH</div>
+                    <div class="summary-val" id="sum-price-growth">0.00%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- STATE ---
+    let currency = 'THB'; 
+    let assets = [
+        { id: generateId(), ticker: 'VOO', yield: 1.5, divGrowth: 8, priceGrowth: 8, weight: 60 },
+        { id: generateId(), ticker: 'SCHD', yield: 3.5, divGrowth: 10, priceGrowth: 4, weight: 40 }
+    ];
+    
+    // ชุดสีสำหรับหมวด Asset
+    const CHART_COLORS = ['#eab308', '#dc2626', '#16a34a', '#3b82f6', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899'];
+
+    // --- DOM ELEMENTS ---
+    const currBtns = document.querySelectorAll('.toggle-btn');
+    const inTarget = document.getElementById('in-target');
+    const inInitial = document.getElementById('in-initial');
+    const inRisk = document.getElementById('in-risk');
+    const groupCustomYield = document.getElementById('custom-yield-group');
+    const inCustomYield = document.getElementById('in-custom-yield');
+    const inYears = document.getElementById('in-years');
+    const inMonths = document.getElementById('in-months');
+    const inTax = document.getElementById('in-tax');
+    const inPriceGrowth = document.getElementById('in-price-growth');
+    const inDrip = document.getElementsByName('drip');
+    
+    const outTotalTarget = document.getElementById('out-total-target');
+    const outInitialDeduct = document.getElementById('out-initial-deduct');
+    const outPortfolio = document.getElementById('out-portfolio');
+    const outPmtMonth = document.getElementById('out-pmt-month');
+    const outPmtQuarter = document.getElementById('out-pmt-quarter');
+    const outPmtYear = document.getElementById('out-pmt-year');
+
+    const assetBody = document.getElementById('asset-body');
+    const btnAddAsset = document.getElementById('btn-add-asset');
+    const weightWarning = document.getElementById('weight-warning');
+    const weightTotalSpan = document.getElementById('weight-total');
+
+    const sumYieldEl = document.getElementById('sum-yield');
+    const sumDivGrowthEl = document.getElementById('sum-div-growth');
+    const sumPriceGrowthEl = document.getElementById('sum-price-growth');
+
+    const assetDonut = document.getElementById('asset-donut');
+    const donutCenterYield = document.getElementById('donut-center-yield');
+    const projectionChart = document.getElementById('projection-chart');
+
+    // --- UTILS ---
+    function generateId() { return Math.random().toString(36).substr(2, 9); }
+    
+    function formatMoney(amount) {
+        if (!isFinite(amount) || isNaN(amount)) return "WTF CALCULATION ERROR";
+        const locale = currency === 'USD' ? 'en-US' : 'th-TH';
+        const decimals = currency === 'USD' ? 2 : 0;
+        return new Intl.NumberFormat(locale, { 
+            style: 'currency', 
+            currency: currency,
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+        }).format(amount);
+    }
+
+    function formatPct(amount) {
+        if (isNaN(amount)) return "0.00%";
+        return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount) + '%';
+    }
+
+    // --- MATH LOGIC ---
+    function getSelectedYield() {
+        if (inRisk.value === 'custom') {
+            return parseFloat(inCustomYield.value) || 0;
+        }
+        return parseFloat(inRisk.value) || 0;
+    }
+
+    function calculatePMT(ratePerPeriod, totalPeriods, futureValue, presentValue = 0) {
+        if (totalPeriods <= 0) return 0;
+        if (ratePerPeriod === 0) return (futureValue - presentValue) / totalPeriods;
+        // Formula to reach FV factoring in PV: PMT = (r * (FV - PV * (1+r)^n)) / ((1+r)^n - 1)
+        const compoundedPV = presentValue * Math.pow(1 + ratePerPeriod, totalPeriods);
+        return (ratePerPeriod * (futureValue - compoundedPV)) / (Math.pow(1 + ratePerPeriod, totalPeriods) - 1);
+    }
+
+    // --- MAIN ENGINE ---
+    function calculateEngine() {
+        // 1. Get Inputs (ปลดคอมม่าออกแบบเนียนๆ ก่อนคำนวณ)
+        const targetMonthly = parseFloat(inTarget.value.replace(/,/g, '')) || 0;
+        const initialAmount = parseFloat(inInitial.value.replace(/,/g, '')) || 0;
+        const yieldPct = getSelectedYield();
+        const taxPct = parseFloat(inTax.value) || 0;
+        const years = parseFloat(inYears.value) || 0;
+        const months = parseFloat(inMonths.value) || 0;
+        const priceGrowthPct = parseFloat(inPriceGrowth.value) || 0;
+        
+        let isDrip = true;
+        for (const radio of inDrip) {
+            if (radio.checked && radio.value === 'no') isDrip = false;
+        }
+
+        // 2. Calculate Portfolio Needed
+        // Formula: (Target * 12) / ((Yield / 100) * (1 - Tax / 100))
+        const annualTarget = targetMonthly * 12;
+        const netYieldDecimal = (yieldPct / 100) * (1 - (taxPct / 100));
+        
+        let requiredPortfolio = 0;
+        let remainingTarget = 0;
+
+        if (netYieldDecimal > 0) {
+            requiredPortfolio = annualTarget / netYieldDecimal;
+            remainingTarget = Math.max(0, requiredPortfolio - initialAmount);
+            
+            // แสดงรายละเอียดการหักลบ
+            outTotalTarget.textContent = formatMoney(requiredPortfolio);
+            outInitialDeduct.textContent = "-" + formatMoney(initialAmount);
+            
+            // แสดงยอดส่วนต่างที่ต้องหาเพิ่มจริงๆ
+            outPortfolio.textContent = formatMoney(remainingTarget);
+            outPortfolio.classList.remove('error-massive');
+        } else {
+            outTotalTarget.textContent = "N/A";
+            outInitialDeduct.textContent = "N/A";
+            outPortfolio.textContent = "IMPOSSIBLE WITH 0% YIELD!";
+            outPortfolio.classList.add('error-massive');
+        }
+
+        // 3. Calculate Required Investments (PMT)
+        const totalMonths = (years * 12) + months;
+        const totalQuarters = totalMonths / 3;
+        const totalYears = totalMonths / 12;
+
+        // Annual Rate Compounding 
+        // If DRIP: Rate = PriceGrowth + (Yield * (1 - Tax))
+        // If NO DRIP: Rate = PriceGrowth
+        let annualRateDecimal = (priceGrowthPct / 100);
+        if (isDrip) {
+            annualRateDecimal += netYieldDecimal;
+        }
+
+        if (totalMonths <= 0) {
+            outPmtMonth.textContent = "NEED TIME, DUMBASS!";
+            outPmtQuarter.textContent = "NEED TIME, DUMBASS!";
+            outPmtYear.textContent = "NEED TIME, DUMBASS!";
+            projectionChart.innerHTML = ''; // ลบชาร์ตออกถ้าข้อมูลไม่ครบ
+        } else {
+            // คำนวณเงินที่ต้องเติมจากส่วนต่างที่เหลือ (PV = 0 เพราะหักออกไปแล้ว)
+            const pmtMonthly = Math.max(0, calculatePMT(annualRateDecimal / 12, totalMonths, remainingTarget, 0));
+            const pmtQuarterly = Math.max(0, calculatePMT(annualRateDecimal / 4, totalQuarters, remainingTarget, 0));
+            const pmtYearly = Math.max(0, calculatePMT(annualRateDecimal, totalYears, remainingTarget, 0));
+
+            outPmtMonth.textContent = formatMoney(pmtMonthly);
+            outPmtQuarter.textContent = formatMoney(pmtQuarterly);
+            outPmtYear.textContent = formatMoney(pmtYearly);
+
+            // สร้างกราฟจำลอง Growth ของพอร์ต
+            renderProjectionChart(pmtYearly, annualRateDecimal, totalYears, requiredPortfolio, initialAmount);
+        }
+    }
+
+    function renderProjectionChart(pmtYearly, annualRate, totalYears, requiredPortfolio, initialAmount) {
+        projectionChart.innerHTML = '';
+        
+        // สูงสุดไม่เกิน 30 แท่งกันกราฟเละ
+        const barsCount = Math.min(Math.ceil(totalYears), 30) || 1;
+        const stepYears = totalYears / barsCount;
+        let maxFv = Math.max(requiredPortfolio, initialAmount); // ถ้าเงินตั้งต้นเยอะกว่าเป้า
+        
+        for(let i=1; i<=barsCount; i++) {
+            const currentYear = stepYears * i;
+            let fv = 0;
+            
+            // สูตร FV ของเงินต้น + เงินออมรายงวด
+            if (annualRate === 0) {
+                fv = initialAmount + (pmtYearly * currentYear);
+            } else {
+                fv = initialAmount * Math.pow(1 + annualRate, currentYear) + pmtYearly * (Math.pow(1 + annualRate, currentYear) - 1) / annualRate;
+            }
+            
+            const heightPct = Math.min((fv / maxFv) * 100, 100);
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = 'bar-wrapper';
+            
+            const bar = document.createElement('div');
+            bar.className = 'bar-bar';
+            bar.style.height = `${heightPct}%`;
+            
+            // เพิ่ม data-val เข้าไปในแท่งบาร์โดยตรง
+            bar.setAttribute('data-val', `Yr ${Math.round(currentYear)}: ${formatMoney(fv)}`);
+            
+            // ปีสุดท้าย เปลี่ยนสีเป็นเขียว แสดงความสำเร็จ
+            if (i === barsCount) {
+                bar.style.backgroundColor = '#22c55e';
+            }
+            
+            wrapper.appendChild(bar);
+            projectionChart.appendChild(wrapper);
+        }
+    }
+
+    // --- ASSET ALLOCATION LOGIC ---
+    function renderAssets() {
+        assetBody.innerHTML = '';
+        let totalWeight = 0;
+
+        assets.forEach((asset, index) => {
+            totalWeight += asset.weight;
+            const color = CHART_COLORS[index % CHART_COLORS.length]; // ดึงสีมาจับคู่
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>
+                    <span class="asset-color-indicator" style="background-color: ${color}"></span>
+                    <input type="text" value="${asset.ticker}" data-id="${asset.id}" class="asset-input" data-field="ticker" style="width: calc(100% - 25px); display: inline-block;">
+                </td>
+                <td><input type="number" value="${asset.yield}" step="0.1" data-id="${asset.id}" class="asset-input" data-field="yield"></td>
+                <td><input type="number" value="${asset.divGrowth}" step="0.1" data-id="${asset.id}" class="asset-input" data-field="divGrowth"></td>
+                <td><input type="number" value="${asset.priceGrowth}" step="0.1" data-id="${asset.id}" class="asset-input" data-field="priceGrowth"></td>
+                <td><input type="number" value="${asset.weight}" step="1" data-id="${asset.id}" class="asset-input" data-field="weight"></td>
+                <td><button class="btn-remove" onclick="removeAsset('${asset.id}')">FUCK THIS SHIT</button></td>
+            `;
+            assetBody.appendChild(tr);
+        });
+
+        // Validation Warning
+        weightTotalSpan.textContent = totalWeight.toFixed(2);
+        if (Math.abs(totalWeight - 100) > 0.01) {
+            weightWarning.classList.add('active');
+            sumYieldEl.textContent = "DO MATH";
+            sumDivGrowthEl.textContent = "DO MATH";
+            sumPriceGrowthEl.textContent = "DO MATH";
+            donutCenterYield.textContent = "ERR";
+            assetDonut.style.background = `conic-gradient(var(--neon-red) 0% 100%)`;
+            sumYieldEl.style.color = 'var(--neon-red)';
+            sumDivGrowthEl.style.color = 'var(--neon-red)';
+            sumPriceGrowthEl.style.color = 'var(--neon-red)';
+        } else {
+            weightWarning.classList.remove('active');
+            calculatePortfolioSummary();
+        }
+    }
+
+    function calculatePortfolioSummary() {
+        let wYield = 0, wDiv = 0, wPrice = 0;
+        let gradientParts = [];
+        let currentPct = 0;
+        
+        assets.forEach((asset, index) => {
+            const weightDec = asset.weight / 100;
+            wYield += asset.yield * weightDec;
+            wDiv += asset.divGrowth * weightDec;
+            wPrice += asset.priceGrowth * weightDec;
+
+            // คำนวณ CSS Conic Gradient เพื่อวาด Donut Chart
+            const color = CHART_COLORS[index % CHART_COLORS.length];
+            const endPct = currentPct + asset.weight;
+            gradientParts.push(`${color} ${currentPct}% ${endPct}%`);
+            currentPct = endPct;
+        });
+
+        sumYieldEl.textContent = formatPct(wYield);
+        sumDivGrowthEl.textContent = formatPct(wDiv);
+        sumPriceGrowthEl.textContent = formatPct(wPrice);
+        donutCenterYield.textContent = formatPct(wYield);
+        
+        if (gradientParts.length > 0) {
+            assetDonut.style.background = `conic-gradient(${gradientParts.join(', ')})`;
+        } else {
+            assetDonut.style.background = `conic-gradient(var(--border-color) 0% 100%)`;
+        }
+        
+        // อัปเดตสีกลับเป็นเขียวสำหรับกล่อง Off-White
+        sumYieldEl.style.color = '#16a34a';
+        sumDivGrowthEl.style.color = '#16a34a';
+        sumPriceGrowthEl.style.color = '#16a34a';
+    }
+
+    function addAsset() {
+        assets.push({ id: generateId(), ticker: 'NEW', yield: 0, divGrowth: 0, priceGrowth: 0, weight: 0 });
+        renderAssets();
+    }
+
+    window.removeAsset = function(id) {
+        assets = assets.filter(a => a.id !== id);
+        renderAssets();
+    }
+
+    // --- EVENT LISTENERS ---
+    
+    // Currency Toggle
+    currBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            currBtns.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            currency = e.target.getAttribute('data-currency');
+            calculateEngine();
+        });
+    });
+
+    // Event Listener ตัดลูกน้ำอัตโนมัติ ให้ช่องกรอกเงิน (ใช้ร่วมกัน)
+    function formatMoneyInput(e) {
+        let cursorPosition = this.selectionStart;
+        let originalLength = this.value.length;
+        
+        // ลบตัวอักษรและลูกน้ำออกให้เหลือแค่ตัวเลข
+        let rawValue = this.value.replace(/[^0-9.]/g, '');
+        if(rawValue === '') {
+            this.value = '';
+            calculateEngine();
+            return;
+        }
+        
+        // เติมลูกน้ำ
+        let parts = rawValue.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        let formattedValue = parts.join('.');
+        
+        this.value = formattedValue;
+        
+        // กัน Cursor กระโดดเวลาพิมพ์
+        let newLength = this.value.length;
+        cursorPosition = cursorPosition + (newLength - originalLength);
+        this.setSelectionRange(cursorPosition, cursorPosition);
+        
+        calculateEngine();
+    }
+
+    inTarget.addEventListener('input', formatMoneyInput);
+    inInitial.addEventListener('input', formatMoneyInput);
+
+    // Risk Dropdown & Custom Yield Toggle
+    inRisk.addEventListener('change', () => {
+        if (inRisk.value === 'custom') {
+            groupCustomYield.classList.remove('hidden');
+        } else {
+            groupCustomYield.classList.add('hidden');
+        }
+        calculateEngine();
+    });
+
+    // All standard inputs trigger calculation
+    const inputs = [inTarget, inInitial, inCustomYield, inYears, inMonths, inTax, inPriceGrowth];
+    inputs.forEach(input => input.addEventListener('input', calculateEngine));
+    inDrip.forEach(radio => radio.addEventListener('change', calculateEngine));
+
+    // Asset Table Inputs Delegation
+    assetBody.addEventListener('input', (e) => {
+        if (e.target.classList.contains('asset-input')) {
+            const id = e.target.getAttribute('data-id');
+            const field = e.target.getAttribute('data-field');
+            const val = field === 'ticker' ? e.target.value : parseFloat(e.target.value) || 0;
+            
+            const assetIndex = assets.findIndex(a => a.id === id);
+            if (assetIndex > -1) {
+                assets[assetIndex][field] = val;
+                
+                // If weight changed, we re-render to update the warning & summary immediately
+                // Without losing focus (ideally we wouldn't re-render the whole table, but keeping it simple)
+                let totalWeight = assets.reduce((sum, a) => sum + a.weight, 0);
+                weightTotalSpan.textContent = totalWeight.toFixed(2);
+                
+                if (Math.abs(totalWeight - 100) > 0.01) {
+                    weightWarning.classList.add('active');
+                    sumYieldEl.textContent = "DO MATH";
+                    sumDivGrowthEl.textContent = "DO MATH";
+                    sumPriceGrowthEl.textContent = "DO MATH";
+                    sumYieldEl.style.color = 'var(--neon-red)';
+                    sumDivGrowthEl.style.color = 'var(--neon-red)';
+                    sumPriceGrowthEl.style.color = 'var(--neon-red)';
+                } else {
+                    weightWarning.classList.remove('active');
+                    calculatePortfolioSummary();
+                }
+            }
+        }
+    });
+
+    btnAddAsset.addEventListener('click', addAsset);
+
+    // --- INITIALIZE ---
+    renderAssets();
+    calculateEngine();
+
+</script>
+</body>
+</html>
