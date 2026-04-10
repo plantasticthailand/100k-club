@@ -285,6 +285,7 @@
             transition: all 0.2s;
             font-weight: 500;
             border-radius: 4px;
+            width: 100%;
         }
 
         .btn:hover {
@@ -308,61 +309,6 @@
         .btn-remove:hover {
             background-color: var(--neon-red);
             color: #ffffff;
-        }
-
-        /* ROAST AI BUTTON */
-        .btn-roast {
-            background: linear-gradient(45deg, #ef4444, #991b1b);
-            color: #fff;
-            border: 2px solid var(--neon-red);
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
-            /* margin-left: 10px; */ /* Removed to fix flex layout */
-        }
-
-        .btn-roast:hover {
-            background: #ffffff;
-            color: var(--neon-red);
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
-        }
-
-        /* AI Output Box */
-        .ai-roast-box {
-            background-color: #1a0505;
-            border: 2px dashed var(--accent);
-            color: var(--off-white);
-            padding: 20px;
-            font-family: var(--font-stack);
-            font-size: 1.1rem;
-            margin-top: 20px;
-            border-radius: 8px;
-            line-height: 1.8;
-            display: none;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
-        }
-
-        .ai-roast-box.active {
-            display: block;
-            animation: fadeIn 0.5s ease-in-out;
-        }
-
-        .ai-roast-box strong {
-            color: var(--accent);
-        }
-
-        .loading-pulse {
-            animation: pulse-opacity 1s infinite alternate;
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulse-opacity {
-            from { opacity: 0.5; }
-            to { opacity: 1; }
         }
 
         /* Warnings */
@@ -556,26 +502,6 @@
             width: 100%;
         }
 
-        .action-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .btn-group-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .api-key-container {
-            background: rgba(0,0,0,0.2);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px dashed var(--neon-red);
-        }
-
         .hidden { display: none !important; }
 
         /* Responsive tweaks */
@@ -633,12 +559,6 @@
                 width: 100%; /* ปุ่มลบเต็มกล่องกดยากพลาด */
                 padding: 12px;
                 font-size: 1.1rem;
-            }
-            .btn-group-row .btn {
-                flex: 1;
-                font-size: 1rem;
-                padding: 12px;
-                margin-left: 0;
             }
         }
 
@@ -780,25 +700,7 @@
             </table>
         </div>
         
-        <div class="action-buttons">
-            <div class="btn-group-row">
-                <button class="btn" id="btn-add-asset">+ SHOVEL IN ANOTHER FUCKING ASSET</button>
-                <button class="btn btn-roast" id="btn-roast-ai">✨ ROAST MY FUCKING PORTFOLIO ✨</button>
-            </div>
-            
-            <div class="api-key-container">
-                <label for="in-api-key" style="color: var(--text-main); font-size: 0.9rem;">GEMINI API KEY (REQUIRED FOR THE ROAST)</label>
-                <input type="password" id="in-api-key" placeholder="PASTE YOUR FUCKING KEY HERE..." style="width: 100%; max-width: 500px; padding: 10px; margin-top: 5px; font-size: 1rem;">
-                <div style="font-size: 0.8rem; color: #fca5a5; margin-top: 5px; font-family: var(--font-stack);">
-                    * GET YOUR FREE API KEY AT <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #ffffff; text-decoration: underline;">GOOGLE AI STUDIO</a>. WE DON'T SAVE THIS SHIT TO ANY SERVER.
-                </div>
-            </div>
-        </div>
-
-        <!-- AI Output Box -->
-        <div id="ai-output" class="ai-roast-box">
-            <!-- ข้อมูลด่าจาก AI จะมาแสดงตรงนี้ -->
-        </div>
+        <button class="btn" id="btn-add-asset">+ SHOVEL IN ANOTHER FUCKING ASSET</button>
 
         <div class="warning-box" id="weight-warning">
             LEARN TO FUCKING COUNT! YOUR WEIGHTS MUST EQUAL EXACTLY 100%, YOU ABSOLUTE MORON! (CURRENT: <span id="weight-total">0</span>%)
@@ -867,9 +769,6 @@
 
     const assetBody = document.getElementById('asset-body');
     const btnAddAsset = document.getElementById('btn-add-asset');
-    const btnRoastAi = document.getElementById('btn-roast-ai');
-    const aiOutputBox = document.getElementById('ai-output');
-    const inApiKey = document.getElementById('in-api-key'); // <--- เพิ่มตัวแปรมารับค่า API Key
     
     const weightWarning = document.getElementById('weight-warning');
     const weightTotalSpan = document.getElementById('weight-total');
@@ -1055,14 +954,8 @@
             sumYieldEl.style.color = 'var(--neon-red)';
             sumDivGrowthEl.style.color = 'var(--neon-red)';
             sumPriceGrowthEl.style.color = 'var(--neon-red)';
-            btnRoastAi.disabled = true;
-            btnRoastAi.style.opacity = 0.5;
-            btnRoastAi.style.cursor = 'not-allowed';
         } else {
             weightWarning.classList.remove('active');
-            btnRoastAi.disabled = false;
-            btnRoastAi.style.opacity = 1;
-            btnRoastAi.style.cursor = 'pointer';
             calculatePortfolioSummary();
         }
     }
@@ -1110,87 +1003,8 @@
         renderAssets();
     }
 
-    // --- GEMINI AI ROAST FUNCTION ---
-    async function roastPortfolio() {
-        
-        // 1. ตรวจสอบ API KEY ว่ามีกรอกมาหรือยัง
-        const apiKey = inApiKey.value.trim();
-        if (!apiKey) {
-            aiOutputBox.classList.add('active');
-            aiOutputBox.innerHTML = `<span style="color: var(--neon-red);">YOU NEED TO PASTE YOUR FUCKING GEMINI API KEY FIRST! GET IT FROM GOOGLE AI STUDIO.</span>`;
-            return;
-        }
-
-        // สร้าง Prompt ถ่ายทอดความดุดัน
-        const portfolioDetails = assets.map(a => 
-            `- ${a.weight}% in ${a.ticker} (Yield: ${a.yield}%, Div Growth: ${a.divGrowth}%, Price Growth: ${a.priceGrowth}%)`
-        ).join('\n');
-
-        const promptText = `Act as an extremely aggressive, hardcore, foul-mouthed gym-bro financial advisor. 
-The user is trying to build a dividend portfolio. Here are their stats:
-- Target Monthly Dividend: ${inTarget.value} ${currency}
-- Total Portfolio Needed: ${document.getElementById('out-total-target').textContent}
-- Overall Weighted Yield: ${sumYieldEl.textContent}
-- Current Portfolio Allocation:
-${portfolioDetails}
-
-Critique this portfolio brutally. Roast their choices of tickers, their expected yields, or their asset allocation. Tell them if their picks are absolute garbage or if they actually have a brain (but still insult them). 
-Use profanity extensively. Keep it under 100 words. Be concise and merciless.`;
-
-        aiOutputBox.classList.add('active');
-        aiOutputBox.innerHTML = '<span class="loading-pulse">SUMMONING THE AI GODS TO JUDGE YOUR TRASH PORTFOLIO...</span>';
-        
-        const payload = {
-            contents: [{ parts: [{ text: promptText }] }],
-        };
-
-        const maxRetries = 5;
-        const delays = [1000, 2000, 4000, 8000, 16000];
-        
-        for (let attempt = 0; attempt <= maxRetries; attempt++) {
-            try {
-                // อัปเดตตรงนี้ให้ใช้ตัวแปร apiKey ที่ดึงมาจากช่องกรอก
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                let roastText = result.candidates?.[0]?.content?.parts?.[0]?.text || "THE AI IS SPEECHLESS. YOUR PORTFOLIO IS BEYOND SAVING.";
-                
-                // แปลง Markdown เบื้องต้นให้แสดงผลสวยงาม
-                roastText = roastText.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                
-                aiOutputBox.innerHTML = `<strong>✨ AI ROAST:</strong><br><br>${roastText}`;
-                return; // สำเร็จแล้วออกจากลูป
-                
-            } catch (error) {
-                if (attempt < maxRetries) {
-                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
-                } else {
-                    aiOutputBox.innerHTML = `<span style="color: var(--neon-red);">THE API FUCKED UP, OR YOUR KEY IS WRONG. TRY AGAIN LATER.</span>`;
-                }
-            }
-        }
-    }
-
     // --- EVENT LISTENERS ---
     
-    // โหลด API Key จาก Local Storage ถ้าเคยกรอกไว้แล้ว
-    if(localStorage.getItem('geminiApiKey')) {
-        inApiKey.value = localStorage.getItem('geminiApiKey');
-    }
-    
-    // เซฟ API Key อัตโนมัติลงเครื่องผู้ใช้ตอนที่พิมพ์ (จะไม่ถูกส่งไปเซิร์ฟเวอร์ไหนนอกจาก Google)
-    inApiKey.addEventListener('input', (e) => {
-        localStorage.setItem('geminiApiKey', e.target.value.trim());
-    });
-
     // Currency Toggle
     currBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -1263,16 +1077,8 @@ Use profanity extensively. Keep it under 100 words. Be concise and merciless.`;
                     sumYieldEl.style.color = 'var(--neon-red)';
                     sumDivGrowthEl.style.color = 'var(--neon-red)';
                     sumPriceGrowthEl.style.color = 'var(--neon-red)';
-                    
-                    // ปิดปุ่ม Roast ถ้าน้ำหนักพอร์ตไม่ครบ 100%
-                    btnRoastAi.disabled = true;
-                    btnRoastAi.style.opacity = 0.5;
-                    btnRoastAi.style.cursor = 'not-allowed';
                 } else {
                     weightWarning.classList.remove('active');
-                    btnRoastAi.disabled = false;
-                    btnRoastAi.style.opacity = 1;
-                    btnRoastAi.style.cursor = 'pointer';
                     calculatePortfolioSummary();
                 }
             }
@@ -1280,9 +1086,6 @@ Use profanity extensively. Keep it under 100 words. Be concise and merciless.`;
     });
 
     btnAddAsset.addEventListener('click', addAsset);
-    
-    // ผูกปุ่มเข้ากับฟังก์ชัน Gemini AI
-    btnRoastAi.addEventListener('click', roastPortfolio);
 
     // --- INITIALIZE ---
     renderAssets();
